@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WBA Organization Structure</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f6fa;
+    padding: 30px 20px;
+  }
+
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 36px;
+  }
+
+  .logo-box {
+    background: linear-gradient(135deg, #2d6a4f, #1e3a5f);
+    border-radius: 8px;
+    padding: 16px;
+    color: white;
+    min-width: 180px;
+    text-align: center;
+  }
+
+  .logo-box .org-name {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+
+  .logo-box .taglines {
+    font-size: 10px;
+    margin-top: 6px;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+
+  .title-box h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1e3a5f;
+  }
+
+  .title-box h2 {
+    font-size: 18px;
+    color: #1e3a5f;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  /* Chart layout */
+  .chart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* Nodes */
+  .node {
+    border-radius: 6px;
+    padding: 8px 12px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    position: relative;
+  }
+
+  .node .sub {
+    font-size: 10px;
+    font-weight: 400;
+    margin-top: 3px;
+    opacity: 0.9;
+  }
+
+  /* Colors */
+  .purple  { background: #5b4fcf; }
+  .teal    { background: #1a7a5e; }
+  .navy    { background: #1e3a5f; }
+  .amber   { background: #b5750a; }
+  .slate   { background: #4a5568; }
+
+  /* Row containers */
+  .row {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    position: relative;
+  }
+
+  /* Connector lines */
+  .connector-down {
+    width: 2px;
+    height: 24px;
+    background: #aaa;
+    margin: 0 auto;
+  }
+
+  .connector-h {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    position: relative;
+    margin-bottom: 0;
+  }
+
+  .h-line {
+    position: absolute;
+    top: 0;
+    height: 2px;
+    background: #aaa;
+  }
+
+  .branch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .branch .connector-down {
+    width: 2px;
+    height: 20px;
+  }
+
+  /* Level wrappers */
+  .level { width: 100%; }
+
+  /* Board node wide */
+  .board-node {
+    width: 220px;
+  }
+
+  .mid-node {
+    width: 175px;
+    min-height: 60px;
+  }
+
+  .min-node {
+    width: 160px;
+    min-height: 58px;
+  }
+
+  .dept-node {
+    width: 150px;
+    min-height: 52px;
+  }
+
+  .sector-node {
+    width: 150px;
+    min-height: 52px;
+  }
+
+  .stage-node {
+    width: 140px;
+    min-height: 60px;
+    background: #4a5568;
+    position: relative;
+  }
+
+  /* Arrow between stages */
+  .stage-arrow {
+    color: #4a5568;
+    font-size: 20px;
+    align-self: center;
+    margin: 0 -4px;
+  }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 11px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+  }
+
+  .roadmap-label {
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 6px;
+  }
+
+  /* Responsive */
+  @media (max-width: 700px) {
+    .row { flex-wrap: wrap; }
+    .mid-node, .min-node, .dept-node, .sector-node { width: 140px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-box">
+      <div class="org-name">WORLD BRIDGE<br>ALLIANCE</div>
+      <div class="taglines">
+        Bridge Capital<br>
+        Connect Communities<br>
+        Create Sustainable Impact
+      </div>
+    </div>
+    <div class="title-box">
+      <h1>WBA Partner Government</h1>
+      <h2>Organization Structure &amp; Governance</h2>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="chart">
+
+    <!-- Board -->
+    <div class="node purple board-node">
+      Board of Directors
+      <div class="sub">WBA Steering Committee</div>
+    </div>
+    <div class="connector-down"></div>
+
+    <!-- Level 2: 3 columns -->
+    <div style="width:100%; display:flex; flex-direction:column; align-items:center;">
+      <!-- horizontal line spanning L2 -->
+      <div style="position:relative; width:80%; display:flex; justify-content:space-between; align-items:flex-start;">
+        <div style="position:absolute; top:0; left:16.5%; right:16.5%; height:2px; background:#aaa;"></div>
+
+        <div class="branch">
+          <div class="connector-down" style="height:20px;"></div>
+          <div class="node teal mid-node">
+            Project Bureau
+            <div class="sub">WBA Representative<br>Gov't Liaison &amp; Oversight</div>
+          </div>
+        </div>
+
+        <div class="branch">
+          <div class="connector-down" style="height:20px;"></div>
+          <div class="node purple mid-node">
+            Partner Country<br>Holding
+            <div class="sub">Regional Department Heads</div>
+          </div>
+        </div>
+
+        <div class="branch">
+          <div class="connector-down" style="height:20px;"></div>
+          <div class="node navy mid-node">
+            Financial Audit<br>&amp; Ethics Bureau
+            <div class="sub">DFIs · ECAs · Blended Finance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector-down"></div>
+
+    <!-- Level 3: 5 ministries -->
+    <div style="position:relative; width:100%; display:flex; justify-content:space-between; align-items:flex-start;">
+      <div style="position:absolute; top:0; left:6%; right:6%; height:2px; background:#aaa;"></div>
+
+      <div class="branch">
+        <div class="connector-down" style="height:20px;"></div>
+        <div class="node teal min-node">
+          Investment<br>Promotion Council
+          <div class="sub">Investment Facilitation</div>
+        </div>
+      </div>
+
+      <div class="branch">
+        <div class="connector-down" style="height:20px;"></div>
+        <div class="node navy min-node">
+          Ministry of Finance
+          <div class="sub">Finance &amp; Accounts</div>
+        </div>
+      </div>
+
+      <div class="branch">
+        <div class="connector-down" style="height:20px;"></div>
+        <div class="node purple min-node">
+          Regional State<br>Management
+          <div class="sub">Operations Managers</div>
+        </div>
+      </div>
+
+      <div class="branch">
+        <div class="connector-down" style="height:20px;"></div>
+        <div class="node navy min-node">
+          Ministry of Industry,<br>Trade &amp; Investment
+          <div class="sub">Investment Promotion</div>
+        </div>
+      </div>
+
+      <div class="branch">
+        <div class="connector-down" style="height:20px;"></div>
+        <div class="node navy min-node">
+          Budget &amp;<br>National Planning
+          <div class="sub">Budget Monitoring &amp; Fiscal Data</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector-down"></div>
+
+    <!-- Level 4: Departments -->
+    <div style="position:relative; width:88%; display:flex; justify-content:space-between; align-items:flex-start;">
+      <div style="position:absolute; top:0; left:8%; right:8%; height:2px; background:#aaa;"></div>
+
+      <div class="branch">
+        <div class="connector-down" style="height:20px;"></div>
+        <div class="node amber dept-node">
+          Marketing
+          <div class="sub">&amp; Sales</div>
+        </div>
+      </div>
+
+      <div class="branch">
+        <div class="connector-down" style="height:20px;"></div>
+        <div class="node amber dept-node">
+          Human Resource
+          <div class="sub">Management</div>
+        </div>
+      </div>
+
+      <div class="branch">
+        <div class="connector-down" style="height:20px;"></div>
+        <div class="node amber dept-node">
+          Accounting
+          <div class="sub">Finance &amp; Accounts</div>
+        </div>
+      </div>
+
+      <div class="branch">
+        <div class="connector-down" style="height:20px;"></div>
+        <div class="node amber dept-node">
+          Information
+          <div class="sub">Technology</div>
+        </div>
+      </div>
+
+      <div class="branch">
+        <div class="connector-down" style="height:20px;"></div>
+        <div class="node amber dept-node">
+          Procurement
+          <div class="sub">Local Content</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector-down"></div>
+
+    <!-- Level 5: Sectors -->
+    <div style="position:relative; width:72%; display:flex; justify-content:space-between; align-items:flex-start;">
+      <div style="position:absolute; top:0; left:9%; right:9%; height:2px; background:#aaa;"></div>
+
+      <div class="branch">
+        <div class="connector-down" style="height:20px;"></div>
+        <div class="node teal sector-node">
+          Drinking Water
+          <div class="sub">Treatment Plant</div>
+        </div>
+      </div>
+
+      <div class="branch">
+        <div class="connector-down" style="height:20px;"></div>
+        <div class="node teal sector-node">
+          Waste / Solar
+          <div class="sub">Energy Plant</div>
+        </div>
+      </div>
+
+      <div class="branch">
+        <div class="connector-down" style="height:20px;"></div>
+        <div class="node teal sector-node">
+          Agriculture
+          <div class="sub">Development-Aligned</div>
+        </div>
+      </div>
+
+      <div class="branch">
+        <div class="connector-down" style="height:20px;"></div>
+        <div class="node teal sector-node">
+          Livestock
+          <div class="sub">Breeding</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector-down" style="height:30px;"></div>
+
+    <!-- Roadmap -->
+    <div class="roadmap-label">WBA Engagement Roadmap — 5-Stage Process</div>
+    <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:center;">
+
+      <div class="node stage-node">
+        Stage 1
+        <div class="sub">Requirements<br>Gathering</div>
+      </div>
+      <div class="stage-arrow">→</div>
+      <div class="node stage-node">
+        Stage 2
+        <div class="sub">Project Planning<br>&amp; Budget</div>
+      </div>
+      <div class="stage-arrow">→</div>
+      <div class="node stage-node">
+        Stage 3
+        <div class="sub">Bank Guarantee<br>Approval</div>
+      </div>
+      <div class="stage-arrow">→</div>
+      <div class="node stage-node">
+        Stage 4
+        <div class="sub">Developer<br>Involvement</div>
+      </div>
+      <div class="stage-arrow">→</div>
+      <div class="node stage-node">
+        Stage 5
+        <div class="sub">Investor<br>Engagement</div>
+      </div>
+
+    </div>
+
+  </div><!-- end chart -->
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#5b4fcf;"></div> WBA / Holding Structure</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1a7a5e;"></div> WBA Rep / Project Sectors</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1e3a5f;"></div> Financial &amp; Gov't Ministries</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#b5750a;"></div> Departments</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#4a5568;"></div> Engagement Stages</div>
+  </div>
+
+</div>
+</body>
+</html>
